@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: restaurantlisting-service
+  namespace: rony-hms
+
+spec:
+  selector:
+    app: restaurantlisting
+
+  ports:
+    - port: 9091
+      targetPort: 9091
+
+  type: ClusterIP

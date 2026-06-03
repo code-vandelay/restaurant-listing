@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: restaurant-config
+  namespace: rony-hms
+
+data:
+  SPRING_DATASOURCE_URL: jdbc:mysql://my-sql-db-instance.cp4y240gwvyn.ap-south-1.rds.amazonaws.com:3306/restaurantdb
+  EUREKA_SERVER_URL: http://eureka-service:8761/eureka/

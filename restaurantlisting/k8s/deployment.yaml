@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: restaurantlisting
+  namespace: rony-hms
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: restaurantlisting
+
+  template:
+    metadata:
+      labels:
+        app: restaurantlisting
+
+    spec:
+      containers:
+        - name: restaurantlisting
+          image: abhilashsivaram/restaurantlisting:v1
+          imagePullPolicy: Always
+          
+          ports:
+            - containerPort: 9091
+
+          envFrom:
+            - secretRef:
+                name: restaurant-db-secret
+
+            - configMapRef:
+                name: restaurant-config
+
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+
+            limits:
+              memory: "1Gi"
+              cpu: "500m"
